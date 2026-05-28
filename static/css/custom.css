@@ -1,0 +1,457 @@
+/* Тёмная тема барбершопа (референс: blackbone.ru) */
+:root {
+  --bg: #0a0a0a;
+  --bg-card: #1a1a1a;
+  --bg-elevated: #141414;
+  --border: #2a2a2a;
+  --text: #e5e5e5;
+  --text-muted: #888;
+  --accent: #c9a26a;
+  --accent-hover: #d4b07a;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg) !important;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+/* --- Шапка --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text) !important;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-desktop .nav-link {
+  color: var(--text-muted) !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem !important;
+}
+
+.nav-desktop .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.btn-nav-cta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.25rem;
+}
+
+/* Гамбургер */
+.navbar-toggler {
+  border-color: var(--border);
+  padding: 0.5rem 0.65rem;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.offcanvas-dark {
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border);
+}
+
+.offcanvas-dark .nav-link {
+  color: var(--text-muted);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.offcanvas-dark .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1rem;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 10, 0.4) 0%, var(--bg) 100%),
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 106, 0.08) 0%, transparent 60%);
+}
+
+.hero__title {
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  color: var(--text-muted);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+}
+
+/* --- Секции --- */
+.page-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-heading {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+/* --- Карточки --- */
+.card-dark {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-dark:hover {
+  border-color: rgba(201, 162, 106, 0.35);
+}
+
+.service-card__price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.product-card__img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+  background: var(--bg);
+}
+
+.badge-hit {
+  background: var(--accent) !important;
+  color: #0a0a0a !important;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+.badge-new {
+  background: var(--text) !important;
+  color: #0a0a0a !important;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+/* --- Аккордеон услуг --- */
+.accordion-services .accordion-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion-services .accordion-button {
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 1.25rem 0;
+  box-shadow: none !important;
+}
+
+.accordion-services .accordion-button:not(.collapsed) {
+  background: transparent;
+  color: var(--accent);
+}
+
+.accordion-services .accordion-button::after {
+  filter: invert(0.7);
+}
+
+.accordion-services .accordion-body {
+  padding: 0 0 1.5rem;
+}
+
+/* --- Отзывы (карусель) --- */
+.reviews-carousel .carousel-inner {
+  padding: 0.5rem 0 2rem;
+}
+
+.review-card {
+  padding: 1.5rem;
+  min-height: 200px;
+}
+
+.review-card__photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.stars {
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+}
+
+.carousel-dark .carousel-control-prev-icon,
+.carousel-dark .carousel-control-next-icon {
+  filter: invert(1);
+}
+
+/* --- Блог --- */
+.blog-card__cover {
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  width: 100%;
+}
+
+.blog-card__date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* --- Формы (crispy + bootstrap) --- */
+.form-dark .form-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.form-dark .form-control,
+.form-dark .form-select,
+.form-dark textarea {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  min-height: 48px;
+}
+
+.form-dark .form-control:focus,
+.form-dark .form-select:focus,
+.form-dark textarea:focus {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.form-dark .form-check-input {
+  background-color: var(--bg-card);
+  border-color: var(--border);
+}
+
+.form-dark .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.form-dark .form-check-label {
+  color: var(--text);
+}
+
+.form-dark ul.errorlist {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+}
+
+.booking-form-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+
+/* --- Контакты / карта --- */
+.map-placeholder {
+  aspect-ratio: 16/9;
+  background: var(--bg-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect fill='%231a1a1a' width='400' height='225'/%3E%3Ccircle cx='200' cy='112' r='24' fill='none' stroke='%23c9a26a' stroke-width='2'/%3E%3Ccircle cx='200' cy='112' r='4' fill='%23c9a26a'/%3E%3C/svg%3E") center/cover no-repeat;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.branch-card {
+  padding: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
+/* --- Кнопки --- */
+.btn-gold {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  color: #0a0a0a !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 0;
+  min-height: 48px;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #0a0a0a !important;
+  filter: none;
+}
+
+.btn-outline-gold {
+  border: 1px solid var(--accent);
+  color: var(--accent) !important;
+  background: transparent;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0;
+  min-height: 44px;
+}
+
+.btn-outline-gold:hover {
+  background: var(--accent);
+  color: #0a0a0a !important;
+}
+
+/* --- Футер --- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+}
+
+.footer-nav a {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  display: block;
+  padding: 0.25rem 0;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  color: var(--text-muted) !important;
+  margin-right: 0.5rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+/* --- Алерты --- */
+.alert {
+  border-radius: 0;
+  border-width: 1px;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 767.98px) {
+  .hero {
+    min-height: 55vh;
+    padding: 3rem 1rem;
+  }
+
+  .page-section {
+    padding: 2.5rem 0;
+  }
+
+  .booking-form-box {
+    padding: 1.25rem;
+  }
+
+  /* Одна колонка — Bootstrap col-12 по умолчанию; крупные кнопки */
+  .btn-gold,
+  .btn-outline-gold {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 12%;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav-desktop {
+    display: flex !important;
+  }
+}

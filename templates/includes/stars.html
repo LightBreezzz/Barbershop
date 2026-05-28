@@ -1,0 +1,6 @@
+{% comment %}Рейтинг 1–5 звёзд{% endcomment %}
+<span class="stars" aria-label="Оценка {{ rating }} из 5">
+  {% for i in "12345" %}
+    {% if forloop.counter <= rating %}★{% else %}<span class="text-secondary">★</span>{% endif %}
+  {% endfor %}
+</span>

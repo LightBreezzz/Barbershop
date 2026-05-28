@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Black Bone — барбершоп{% endblock %}
+
+{% block footer_contact %}
+  {% for branch in branches|slice:":1" %}
+    <p class="text-secondary small mb-1">{{ branch.phone }}</p>
+    <p class="text-secondary small mb-0">{{ branch.address }}</p>
+  {% empty %}
+    <p class="text-secondary small mb-0">—</p>
+  {% endfor %}
+{% endblock %}
+
+{% block hero %}
+<section id="hero" class="hero">
+  <div class="container">
+    <p class="section-title mb-2">Black Bone Barbershop</p>
+    <h1 class="hero__title">Быстрее. Дешевле. Лучше.</h1>
+    <p class="hero__subtitle">
+      Чёрная кость — брутальный минимализм, чистые линии и мастера, которые знают своё дело.
+    </p>
+    <a href="#booking" class="btn btn-gold btn-lg">Записаться</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+{% if about %}
+<section id="about" class="page-section">
+  <div class="container">
+    <p class="section-title">О бренде</p>
+    <h2 class="section-heading">{{ about.title }}</h2>
+    <div class="row">
+      <div class="col-lg-8 text-secondary lead-sm">
+        {{ about.content|linebreaks }}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="services" class="page-section">
+  <div class="container">
+    <p class="section-title">Прайс</p>
+    <h2 class="section-heading">Услуги</h2>
+
+    {% if categories %}
+    <div class="accordion accordion-services" id="servicesAccordion">
+      {% for category in categories %}
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button
+            class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#cat-{{ category.pk }}"
+            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          >
+            {{ category.name }}
+          </button>
+        </h3>
+        <div
+          id="cat-{{ category.pk }}"
+          class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+          data-bs-parent="#servicesAccordion"
+        >
+          <div class="accordion-body">
+            <div class="row g-3">
+              {% for service in category.services.all %}
+              <div class="col-12 col-md-6 col-lg-4">
+                <article class="card card-dark h-100 p-3 service-card">
+                  {% if service.image %}
+                  <img src="{{ service.image.url }}" class="img-fluid mb-3" alt="{{ service.name }}" style="max-height:140px;object-fit:cover;width:100%;">
+                  {% endif %}
+                  <h4 class="h6 mb-2">{{ service.name }}</h4>
+                  {% if service.description %}
+                  <p class="text-secondary small mb-2">{{ service.description|truncatewords:18 }}</p>
+                  {% endif %}
+                  <div class="d-flex align-items-center justify-content-between mt-auto pt-2">
+                    <span class="service-card__price">{{ service.price }} ₽</span>
+                    <a href="#booking" class="btn btn-outline-gold btn-sm">Записаться</a>
+                  </div>
+                </article>
+              </div>
+              {% empty %}
+              <p class="text-secondary small">В категории пока нет услуг.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-secondary">Услуги скоро появятся. Добавьте их в админке.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="products" class="page-section">
+  <div class="container">
+    <p class="section-title">Магазин</p>
+    <h2 class="section-heading">Товары</h2>
+    <div class="row g-3">
+      {% for product in products %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <article class="card card-dark h-100 overflow-hidden">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" class="product-card__img" alt="{{ product.name }}">
+          {% else %}
+          <div class="product-card__img d-flex align-items-center justify-content-center text-secondary">Нет фото</div>
+          {% endif %}
+          <div class="p-3">
+            <div class="mb-2">
+              {% if product.is_hit %}<span class="badge badge-hit me-1">ХИТ</span>{% endif %}
+              {% if product.is_new %}<span class="badge badge-new">NEW</span>{% endif %}
+            </div>
+            <h4 class="h6">{{ product.name }}</h4>
+            <p class="service-card__price mb-3">{{ product.price }} ₽</p>
+            <button type="button" class="btn btn-outline-gold w-100" disabled title="Скоро">
+              Купить
+            </button>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><p class="text-secondary">Товары скоро появятся.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="page-section">
+  <div class="container">
+    <p class="section-title">Клиенты</p>
+    <h2 class="section-heading">Отзывы</h2>
+
+    {% if reviews %}
+    <div id="reviewsCarousel" class="carousel slide carousel-dark reviews-carousel d-md-none" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for review in reviews %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="card card-dark review-card mx-auto" style="max-width: 640px;">
+            <div class="d-flex gap-3 align-items-start">
+              {% if review.photo %}
+              <img src="{{ review.photo.url }}" alt="" class="review-card__photo flex-shrink-0">
+              {% endif %}
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <strong>{{ review.author_name }}</strong>
+                  {% include "includes/stars.html" with rating=review.rating %}
+                </div>
+                <p class="text-secondary mb-0">{{ review.text }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% if reviews|length > 1 %}
+      <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Назад</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Вперёд</span>
+      </button>
+      {% endif %}
+    </div>
+
+    <div class="row g-3 mt-4 d-none d-md-flex">
+      {% for review in reviews %}
+      <div class="col-md-6">
+        <div class="card card-dark review-card h-100">
+          <div class="d-flex gap-3">
+            {% if review.photo %}
+            <img src="{{ review.photo.url }}" alt="" class="review-card__photo">
+            {% endif %}
+            <div>
+              <strong>{{ review.author_name }}</strong>
+              <div class="mb-2">{% include "includes/stars.html" with rating=review.rating %}</div>
+              <p class="text-secondary small mb-0">{{ review.text }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-secondary">Отзывов пока нет.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="blog" class="page-section">
+  <div class="container">
+    <p class="section-title">Журнал</p>
+    <h2 class="section-heading">Блог</h2>
+    <div class="row g-4">
+      {% for post in blog_posts %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="card card-dark h-100 overflow-hidden">
+          {% if post.cover %}
+          <img src="{{ post.cover.url }}" class="blog-card__cover" alt="{{ post.title }}">
+          {% endif %}
+          <div class="p-3">
+            <time class="blog-card__date d-block mb-2">{{ post.published_at|date:"d.m.Y" }}</time>
+            <h4 class="h6 mb-2">{{ post.title }}</h4>
+            <p class="text-secondary small">{{ post.excerpt|truncatewords:25 }}</p>
+            <button
+              class="btn btn-outline-gold btn-sm"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#blog-{{ post.pk }}"
+              aria-expanded="false"
+            >
+              Читать
+            </button>
+            <div class="collapse mt-3" id="blog-{{ post.pk }}">
+              <div class="text-secondary small">{{ post.content|linebreaks }}</div>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12"><p class="text-secondary">Постов пока нет.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="page-section">
+  <div class="container">
+    <p class="section-title">Запись</p>
+    <h2 class="section-heading">Онлайн-запись</h2>
+    <div class="row g-4">
+      {% if barbers %}
+      <div class="col-lg-4">
+        <p class="text-secondary small text-uppercase letter-spacing mb-3">Наши мастера</p>
+        <div class="row g-2">
+          {% for barber in barbers %}
+          <div class="col-6 col-lg-12">
+            <div class="card card-dark p-3 d-flex flex-row flex-lg-column align-items-center gap-3">
+              {% if barber.photo %}
+              <img src="{{ barber.photo.url }}" alt="{{ barber.name }}" width="64" height="64" class="rounded-circle object-fit-cover">
+              {% endif %}
+              <div>
+                <strong class="d-block">{{ barber.name }}</strong>
+                {% if barber.bio %}<p class="text-secondary small mb-0">{{ barber.bio|truncatewords:12 }}</p>{% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <div class="col-lg-8">
+        <div class="booking-form-box form-dark">
+          <form method="post" action="{% url 'core:index' %}#booking" novalidate class="booking-form">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="booking">
+            {{ booking_form|crispy }}
+            <button type="submit" class="btn btn-gold w-100 w-md-auto mt-2">Отправить запись</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="page-section">
+  <div class="container">
+    <p class="section-title">Где мы</p>
+    <h2 class="section-heading">Контакты</h2>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        {% for branch in branches %}
+        <div class="card card-dark branch-card mb-3">
+          <h4 class="h6 text-accent mb-2">{{ branch.name }}</h4>
+          <p class="small mb-1">{{ branch.address }}</p>
+          {% if branch.metro %}
+          <p class="small text-secondary mb-1">м. {{ branch.metro }}</p>
+          {% endif %}
+          <p class="small mb-1">{{ branch.working_hours }}</p>
+          <p class="mb-2">
+            <a href="tel:{{ branch.phone }}" class="fw-semibold">{{ branch.phone }}</a>
+          </p>
+          {% if branch.map_url %}
+          <a href="{{ branch.map_url }}" class="btn btn-outline-gold btn-sm" target="_blank" rel="noopener">
+            Открыть в Яндекс.Картах
+          </a>
+          {% endif %}
+        </div>
+        {% empty %}
+        <p class="text-secondary">Филиалы не добавлены.</p>
+        {% endfor %}
+
+        <div class="map-placeholder mt-3">
+          {% for branch in branches %}
+            {% if forloop.first and branch.map_url %}
+            <a href="{{ branch.map_url }}" target="_blank" rel="noopener" class="btn btn-outline-gold btn-sm">
+              Карта — открыть в Яндекс.Картах
+            </a>
+            {% elif forloop.first %}
+            <span class="text-secondary small">Карта (заглушка — добавьте ссылку на Яндекс.Карты в админке)</span>
+            {% endif %}
+          {% empty %}
+          <span class="text-secondary small">Карта (заглушка)</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="booking-form-box form-dark">
+          <h3 class="h5 mb-4">Обратная связь</h3>
+          <form method="post" action="{% url 'core:index' %}#contacts">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="contact">
+            {{ contact_form|crispy }}
+            <button type="submit" class="btn btn-gold w-100 w-md-auto mt-2">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

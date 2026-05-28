@@ -1,0 +1,14 @@
+# Django и окружение
+Django>=5.0,<6.0
+python-dotenv>=1.0.0
+
+# Изображения (ImageField в услугах/товарах)
+Pillow>=10.0.0
+
+# Формы (Bootstrap 5)
+django-crispy-forms>=2.1
+crispy-bootstrap5>=2024.2
+
+# Админка (опционально по ТЗ; можно закомментировать)
+django-admin-interface>=0.28.0
+django-colorfield>=0.11.0

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}500 — ошибка сервера{% endblock %}
+
+{% block hero %}
+<section class="hero py-5">
+  <div class="container text-center">
+    <p class="section-title">Ошибка</p>
+    <h1 class="hero__title display-1 text-secondary">500</h1>
+    <p class="hero__subtitle">Что-то пошло не так. Попробуйте зайти позже.</p>
+    <a href="{% url 'core:index' %}" class="btn btn-gold">На главную</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}{% endblock %}

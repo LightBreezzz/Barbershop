@@ -1,0 +1,320 @@
+[
+  {
+    "model": "core.aboutpage",
+    "pk": 1,
+    "fields": {
+      "title": "Чёрная кость",
+      "content": "Black Bone — сеть барбершопов в духе брутального минимализма. Мы делаем чистые формы, точные линии и сервис без лишнего шума.\n\nНаша история началась с одного кресла и идеи: быстрее, дешевле, лучше — без компромиссов по качеству. Сегодня это команда мастеров, свои средства для ухода и онлайн-запись в пару кликов.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "core.branch",
+    "pk": 1,
+    "fields": {
+      "name": "Black Bone — Центр",
+      "address": "Москва, ул. Примерная, 12",
+      "metro": "Тверская",
+      "working_hours": "10:00–22:00",
+      "phone": "+7 (495) 123-45-67",
+      "map_url": "https://yandex.ru/maps/",
+      "is_active": true,
+      "order": 0
+    }
+  },
+  {
+    "model": "core.branch",
+    "pk": 2,
+    "fields": {
+      "name": "Black Bone — Сокол",
+      "address": "Москва, Ленинградский пр., 76",
+      "metro": "Сокол",
+      "working_hours": "11:00–21:00",
+      "phone": "+7 (495) 987-65-43",
+      "map_url": "https://yandex.ru/maps/",
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "core.blogpost",
+    "pk": 1,
+    "fields": {
+      "title": "Как ухаживать за бородой зимой",
+      "slug": "beard-winter-care",
+      "cover": "",
+      "excerpt": "Масла, расчёски и три правила, чтобы борода не сохла в мороз.",
+      "content": "Зимой кожа под бородой страдает от сухости. Используйте масло 2–3 раза в неделю, расчёсывайте щёткой из щетины и не мойте горячей водой каждый день.",
+      "published_at": "2026-05-10T10:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "core.blogpost",
+    "pk": 2,
+    "fields": {
+      "title": "Fade: виды и кому подходит",
+      "slug": "fade-guide",
+      "cover": "",
+      "excerpt": "Разбираем low, mid и high fade — и как выбрать свой вариант.",
+      "content": "Fade — плавный переход длины на висках. Low fade деликатнее, high fade — контрастнее. Обсудите с мастером форму черепа и стиль одежды.",
+      "published_at": "2026-05-20T14:00:00Z",
+      "is_published": true
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 1,
+    "fields": {
+      "name": "Основные",
+      "slug": "basic",
+      "order": 0
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 2,
+    "fields": {
+      "name": "Дополнительные",
+      "slug": "extra",
+      "order": 1
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 3,
+    "fields": {
+      "name": "Комплекс",
+      "slug": "complex",
+      "order": 2
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "name": "Мужская стрижка",
+      "description": "Моделирование формы, укладка, консультация по уходу.",
+      "price": "1500",
+      "duration_minutes": 45,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "name": "Стрижка машинкой",
+      "description": "Одна длина или простой переход, без сложной геометрии.",
+      "price": "900",
+      "duration_minutes": 30,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 3,
+    "fields": {
+      "category": 2,
+      "name": "Моделирование бороды",
+      "description": "Контур, длина, оформление линий.",
+      "price": "800",
+      "duration_minutes": 30,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "name": "Королевское бритьё",
+      "description": "Горячее полотенце, опасная бритва, уход после.",
+      "price": "1200",
+      "duration_minutes": 40,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 5,
+    "fields": {
+      "category": 3,
+      "name": "Стрижка + борода",
+      "description": "Полный образ за один визит.",
+      "price": "2100",
+      "duration_minutes": 75,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 6,
+    "fields": {
+      "category": 3,
+      "name": "Премиум комплекс",
+      "description": "Стрижка, борода, умывание и укладка премиум-средствами.",
+      "price": "3200",
+      "duration_minutes": 90,
+      "image": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.product",
+    "pk": 1,
+    "fields": {
+      "name": "Помада Black Bone",
+      "description": "Сильная фиксация, матовый финиш.",
+      "price": "890",
+      "image": "",
+      "is_hit": true,
+      "is_new": false,
+      "stock": 24,
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.product",
+    "pk": 2,
+    "fields": {
+      "name": "Масло для бороды",
+      "description": "Питает кожу и волосы, лёгкий аромат кедра.",
+      "price": "750",
+      "image": "",
+      "is_hit": false,
+      "is_new": true,
+      "stock": 18,
+      "is_active": true
+    }
+  },
+  {
+    "model": "services.product",
+    "pk": 3,
+    "fields": {
+      "name": "Шампунь ежедневный",
+      "description": "Мягкое очищение, подходит для ежедневного использования.",
+      "price": "650",
+      "image": "",
+      "is_hit": false,
+      "is_new": false,
+      "stock": 30,
+      "is_active": true
+    }
+  },
+  {
+    "model": "bookings.barber",
+    "pk": 1,
+    "fields": {
+      "name": "Дмитрий",
+      "photo": "",
+      "bio": "Fade, классика, 8 лет опыта.",
+      "is_active": true,
+      "order": 0
+    }
+  },
+  {
+    "model": "bookings.barber",
+    "pk": 2,
+    "fields": {
+      "name": "Алексей",
+      "photo": "",
+      "bio": "Борода, бритьё, премиум-уход.",
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 1,
+    "fields": {
+      "barber": 1,
+      "date": "2026-06-02",
+      "start_time": "11:00:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 2,
+    "fields": {
+      "barber": 1,
+      "date": "2026-06-02",
+      "start_time": "13:00:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 3,
+    "fields": {
+      "barber": 1,
+      "date": "2026-06-03",
+      "start_time": "12:00:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 4,
+    "fields": {
+      "barber": 2,
+      "date": "2026-06-02",
+      "start_time": "14:00:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 5,
+    "fields": {
+      "barber": 2,
+      "date": "2026-06-03",
+      "start_time": "11:30:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "bookings.timeslot",
+    "pk": 6,
+    "fields": {
+      "barber": 2,
+      "date": "2026-06-03",
+      "start_time": "16:00:00",
+      "is_booked": false
+    }
+  },
+  {
+    "model": "reviews.review",
+    "pk": 1,
+    "fields": {
+      "author_name": "Игорь",
+      "rating": 5,
+      "text": "Отличный fade, мастер Дмитрий знает своё дело. Атмосфера как на референсе — тёмно, стильно, по делу.",
+      "photo": "",
+      "is_published": true,
+      "created_at": "2026-05-15T18:00:00Z",
+      "order": 0
+    }
+  },
+  {
+    "model": "reviews.review",
+    "pk": 2,
+    "fields": {
+      "author_name": "Максим",
+      "rating": 4,
+      "text": "Делал комплекс стрижка + борода. Чуть ждал, но результат того стоил. Вернусь.",
+      "photo": "",
+      "is_published": true,
+      "created_at": "2026-05-22T12:00:00Z",
+      "order": 1
+    }
+  }
+]

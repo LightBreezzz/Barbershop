@@ -1,0 +1,125 @@
+# РОЛЬ И КОНТЕКСТ
+Ты — Senior Django Developer. Твоя задача: создать курсовой проект «Сайт барбершопа» на Django 5.x (Python 3.12+). 
+Стиль: брутальный минимализм (референс: blackbone.ru) — тёмная тема (#0a0a0a, #1a1a1a), акценты #c9a26a/#e5e5e5, шрифты без засечек.
+Запуск: локально (`python manage.py runserver`), БД: SQLite.
+
+# 🛠️ СТЕК И ПАКЕТЫ
+- Django 5.0+, python-dotenv, pillow
+- Для форм: django-crispy-forms + crispy-bootstrap5
+- Для админки: django-admin-interface (опционально, можно стандартную)
+- Для карт: Яндекс.Карты JS API (бесплатно, без ключа для демо) или заглушка
+- Для почты: django.core.mail + SMTP mail.ru
+- Frontend: Bootstrap 5 (CDN) + кастомный CSS для тёмной темы
+
+# 📁 СТРУКТУРА ПРОЕКТА
+barbershop_project/
+├── manage.py
+├── barbershop_project/ (settings, urls, wsgi, asgi)
+├── apps/
+│   ├── core/ (главная, о нас, контакты, блог)
+│   ├── services/ (каталог услуг и товаров)
+│   ├── bookings/ (онлайн-запись)
+│   └── reviews/ (отзывы клиентов)
+├── templates/ (базовые + app-specific)
+├── static/ (css, js, img)
+├── media/ (загружаемые фото работ/товаров)
+├── .env, requirements.txt, README.md
+
+# 🗄️ МОДЕЛИ ДАННЫХ (models.py)
+
+## apps/services/models.py
+```python
+class ServiceCategory(models.Model):
+    name = models.CharField("Категория", max_length=100)  # "Основные", "Доп.", "Комплекс"
+    slug = models.SlugField(unique=True)
+    order = models.PositiveSmallIntegerField(default=0)
+    
+class Service(models.Model):
+    category = models.ForeignKey(ServiceCategory, on_delete=models.CASCADE, related_name="services")
+    name = models.CharField("Название", max_length=200)
+    description = models.TextField("Описание", blank=True)
+    price = models.DecimalField("Цена (₽)", max_digits=6, decimal_places=0)
+    duration_minutes = models.PositiveSmallIntegerField("Длительность", default=30)
+    image = models.ImageField("Фото", upload_to="services/", blank=True)
+    is_active = models.BooleanField(default=True)
+
+class Product(models.Model):
+    name = models.CharField("Товар", max_length=200)
+    description = models.TextField(blank=True)
+    price = models.DecimalField("Цена (₽)", max_digits=6, decimal_places=0)
+    image = models.ImageField("Фото", upload_to="products/")
+    is_hit = models.BooleanField("Хит", default=False)
+    is_new = models.BooleanField("Новинка", default=False)
+    stock = models.PositiveSmallIntegerField("В наличии", default=0)
+
+ШАБЛОНЫ (templates/)
+Базовая структура:
+base.html (наследует все): хедер с лого/меню, футер с контактами, подключение Bootstrap + custom.css
+включает блоки: {% block hero %}, {% block content %}, {% block scripts %}
+Главная (core/index.html) — секции по порядку:
+Hero: заголовок "Быстрее. Дешевле. Лучше.", подзаголовок, кнопка "Записаться" (якорь на форму)
+О нас: текст про "Чёрную Кость", история бренда
+Услуги: табы/аккордеон по категориям (Основные/Доп./Комплекс), карточки: название + цена + кнопка "Записаться"
+Товары: сетка карточек (фото, название, цена, бейджи "ХИТ/NEW", кнопка "Купить" → заглушка)
+Отзывы: слайдер или сетка (имя, оценка ★★★★☆, текст, фото)
+Блог: 3 последних поста (превью: обложка, заголовок, дата, "Читать")
+Контакты: список филиалов (адрес, метро, часы, телефон), карта (заглушка Яндекс.Карт), форма обратной связи
+Футер: копирайт, соцсети (RuTube/YouTube), ссылки на разделы
+Адаптив: мобильное меню (гамбургер), карточки в 1 колонку на <768px, кнопки крупные для тапа.
+
+АДМИНКА (admin.py)
+BookingAdmin: список с фильтрами по дате/статусу/мастеру, экспорт в CSV, действия "Подтвердить"/"Отменить"
+ServiceAdmin: inline-редактирование категорий, предзаполнение слага
+ReviewAdmin: модерация (галочка is_published), быстрое редактирование текста
+Все модели зарегистрированы, список отображаемых полей настроен
+📧 УВЕДОМЛЕНИЯ (mail.ru)
+При создании записи → письмо админу (тема, данные клиента, услуги, дата)
+При изменении статуса → письмо клиенту (если указан email)
+В settings.py прописать SMTP mail.ru (порт 465, SSL)
+🗺️ КАРТА (заглушка)
+В шаблоне контактов: статичное изображение карты Яндекс с меткой + ссылка "Открыть в Яндекс.Картах"
+Или простой iframe с координатами (без JS-ключа для демо)
+
+ПОШАГОВАЯ ГЕНЕРАЦИЯ
+ШАГ 1: Инициализация
+Создай структуру папок, requirements.txt, .gitignore, .env.example
+Сгенерируй settings.py с настройками БД, static/media, email, installed_apps
+Создай manage.py, urls.py проекта, базовый wsgi.py
+ШАГ 2: Модели и миграции
+Создай 4 приложения: core, services, bookings, reviews
+Напиши models.py для каждого (см. выше)
+Сделай makemigrations и migrate команды в инструкции
+Создай суперпользователя (инструкция в README)
+ШАГ 3: Админка
+Напиши admin.py для всех моделей
+Добавь кастомизацию: заголовки, фильтры, действия
+Протестируй: "Зайди в /admin, создай 2 услуги, 1 мастера, 1 товар"
+ШАГ 4: Вьюхи и URL
+Напиши views.py для главной и формы записи
+Настрой urls.py проекта и приложений
+Добавь обработку 404/500 (простые шаблоны)
+ШАГ 5: Шаблоны и CSS
+Создай base.html с Bootstrap 5 CDN и кастомными стилями (тёмная тема)
+Сверстай главную страницу по секциям (см. выше)
+Создай форму записи с валидацией (crispy-forms)
+Добавь адаптив: мобильное меню, сетка в 1 колонку
+ШАГ 6: Финализация
+Напиши README.md: установка, запуск, тестовые данные, логин админа
+Создай fixtures/demo_data.json с примерами: 3 категории услуг, 6 услуг, 2 барбера, 3 товара, 2 отзыва, 2 поста блога
+Добавь команду загрузки: python manage.py loaddata fixtures/demo_data.json
+
+[КУРСОВАЯ] Этот модуль реализует требование ТЗ п.3.2: "Онлайн-запись с выбором мастера".
+Логика: проверка свободных слотов через простую модель без календаря (упрощение для курсовой).
+
+ПРАВИЛА ВЫВОДА
+Когда пишешь код, будь на 100% уверен, что ты не ломаешь существующий код.
+Не пропускай import, не хардкодь пути, используй settings.MEDIA_URL.
+Все формы — с CSRF-токеном, валидацией на сервере.
+Комменты на русском, где логика нетривиальна.
+Если что-то упрощаешь для курсовой — явно пиши: "# [УПРОЩЕНИЕ ДЛЯ КУРСОВОЙ]".
+🎯 КРИТЕРИИ ГОТОВНОСТИ
+python manage.py runserver запускается без ошибок
+Главная отображается, все секции на месте, адаптив работает
+Форма записи сохраняет данные в БД, отправляет письмо (в консоли/лог)
+В админке можно управлять услугами, записями, отзывами
+loaddata fixtures/demo_data.json наполняет сайт тестовым контентом

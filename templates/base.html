@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Барбершоп{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body
+  class="bg-dark text-light"
+  data-slots-url="{% block slots_url %}{% url 'bookings:slots' 0 %}{% endblock %}"
+  {% block body_attrs %}{% endblock %}
+>
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar navbar-dark py-3">
+        <a class="logo navbar-brand" href="{% url 'core:index' %}">
+          BLACK<span>BONE</span>
+        </a>
+
+        <div class="nav-desktop d-none d-md-flex align-items-center ms-auto">
+          <a class="nav-link" href="{% url 'core:index' %}#about">О нас</a>
+          <a class="nav-link" href="{% url 'core:index' %}#services">Услуги</a>
+          <a class="nav-link" href="{% url 'core:index' %}#products">Товары</a>
+          <a class="nav-link" href="{% url 'core:index' %}#reviews">Отзывы</a>
+          <a class="nav-link" href="{% url 'core:index' %}#blog">Блог</a>
+          <a class="nav-link" href="{% url 'core:index' %}#contacts">Контакты</a>
+          <a class="btn btn-gold btn-nav-cta ms-2" href="{% url 'core:index' %}#booking">Записаться</a>
+        </div>
+
+        <button
+          class="navbar-toggler d-md-none ms-auto"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileNav"
+          aria-controls="mobileNav"
+          aria-label="Открыть меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="offcanvas offcanvas-end offcanvas-dark d-md-none" tabindex="-1" id="mobileNav">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title logo mb-0">BLACK<span class="text-accent">BONE</span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+      </div>
+      <div class="offcanvas-body">
+        <nav class="nav flex-column">
+          <a class="nav-link" href="{% url 'core:index' %}#about">О нас</a>
+          <a class="nav-link" href="{% url 'core:index' %}#services">Услуги</a>
+          <a class="nav-link" href="{% url 'core:index' %}#products">Товары</a>
+          <a class="nav-link" href="{% url 'core:index' %}#reviews">Отзывы</a>
+          <a class="nav-link" href="{% url 'core:index' %}#blog">Блог</a>
+          <a class="nav-link" href="{% url 'core:index' %}#contacts">Контакты</a>
+          <a class="btn btn-gold mt-4" href="{% url 'core:index' %}#booking">Записаться</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block hero %}{% endblock %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="logo d-inline-block mb-3" href="{% url 'core:index' %}">BLACK<span>BONE</span></a>
+          <p class="text-secondary small mb-3">
+            Барбершоп. Быстрее. Дешевле. Лучше.
+          </p>
+          <div>
+            <a href="https://www.youtube.com" class="social-link" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">YT</a>
+            <a href="https://rutube.ru" class="social-link" target="_blank" rel="noopener" title="RuTube" aria-label="RuTube">RT</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 footer-nav">
+          <p class="section-title mb-2">Разделы</p>
+          <a href="{% url 'core:index' %}#services">Услуги</a>
+          <a href="{% url 'core:index' %}#products">Товары</a>
+          <a href="{% url 'core:index' %}#booking">Запись</a>
+          <a href="{% url 'core:index' %}#contacts">Контакты</a>
+        </div>
+        <div class="col-6 col-md-4">
+          <p class="section-title mb-2">Контакты</p>
+          {% block footer_contact %}
+            <p class="text-secondary small mb-0">См. раздел «Контакты» на главной</p>
+          {% endblock %}
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-secondary small mb-0 text-center text-md-start">
+        &copy; {% now "Y" %} Black Bone Barbershop. Курсовой проект.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
